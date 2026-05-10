@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmed Magdy | Visual Alchemist Elite</title>
+  <!-- الأيقونات والخطوط المهمة عشان التصميم يكمل -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  
+  <style>
+    :root { 
+      --bg: #03070c; 
+      --cyan: #00e5ff; 
+      --text: #ffffff;
+      --glass: rgba(255, 255, 255, 0.04);
+      --glass-strong: rgba(255,255,255,0.12);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* --- 1. HERO SECTION --- */
+
+    .profile-wrap {
+      position: relative;
+      width: clamp(300px, 40vw, 450px);
+      height: clamp(300px, 40vw, 450px);
+      flex-shrink: 0;
+    }
+
+    .blob-bg {
+      position: absolute;
+      inset: -20px;
+      background: linear-gradient(45deg, var(--cyan), transparent, var(--cyan));
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 70%;
+      animation: morphing 10s infinite alternate, spin 15s linear infinite;
+      filter: blur(25px);
+      opacity: 0.6;
+    }
+
+    .profile-img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 70%;
+      border: 3px solid rgba(0, 229, 255, 0.4);
+      animation: morphing 10s infinite alternate;
+      position: relative; z-index: 2;
+      box-shadow: 0 0 50px rgba(0, 229, 255, 0.15);
+    }
+
+    @keyframes morphing {
+      0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 70%; }
+      100% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-text { flex-grow: 1; }
+    .eyebrow { color: var(--cyan); letter-spacing: 10px; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 1rem; display: block; }
+    h1 { font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 900; line-height: 0.8; text-transform: uppercase; margin-bottom: 2rem; background: linear-gradient(to bottom, #fff 60%, #444); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .bio-text { max-width: 550px; color: #b0b0b0; font-size: 1.1rem; line-height: 1.7; margin-bottom: 3rem; border-left: 3px solid var(--cyan); padding-left: 2rem; }
+
+    .contact-bar { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 1.5rem; }
+    .pill-link { display: inline-flex; align-items: center; gap: 12px; background: var(--glass); border: 1px solid rgba(0, 229, 255, 0.2); padding: 16px 30px; border-radius: 100px; color: var(--cyan); text-decoration: none; font-weight: 700; font-size: 0.9rem; backdrop-filter: blur(12px); transition: 0.4s ease; }
+    .pill-link:hover { background: var(--cyan); color: #000; box-shadow: 0 0 40px var(--cyan); transform: translateY(-8px); }
+
+    .drive-link { display: inline-flex; align-items: center; justify-content: center; gap: 14px; width: max-content; background: linear-gradient(135deg, rgba(0,229,255,0.25), rgba(0,229,255,0.08)); border: 1px solid rgba(0,229,255,0.35); color: #fff; padding: 22px 36px; border-radius: 999px; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.4px; box-shadow: 0 20px 60px rgba(0,229,255,0.18); transition: transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease; }
+    .drive-link:hover { transform: translateY(-6px); background: linear-gradient(135deg, rgba(0,229,255,0.45), rgba(255,255,255,0.15)); box-shadow: 0 25px 70px rgba(0,229,255,0.3); }
+
+    .hero-container { width: min(1200px, 95%); padding: 8rem 2rem; display: flex; align-items: center; gap: 5rem; position: relative; animation: fadeInUp 0.9s ease both; }
+    .hero-container::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at top left, rgba(0,229,255,0.12), transparent 28%), radial-gradient(circle at bottom right, rgba(255,255,255,0.06), transparent 22%); pointer-events: none; }
+
+    .client-strip { display: grid; grid-template-columns: 1fr auto; gap: 1.3rem; margin-top: 2.2rem; padding: 1.75rem 2rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(0,229,255,0.16); border-radius: 28px; backdrop-filter: blur(18px); animation: floatSlow 8s ease-in-out infinite alternate; }
+    .client-strip p { color: #d1d9e4; line-height: 1.8; font-size: 1rem; }
+    .client-metrics { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+    .metric-pill { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 999px; background: rgba(0,229,255,0.12); color: #fff; font-weight: 700; font-size: 0.85rem; border: 1px solid rgba(0,229,255,0.2); }
+
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes floatSlow { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+
+    /* --- 2. PROJECTS SECTION --- */
+    .gallery-section { width: min(1200px, 95%); padding-bottom: 8rem; }
+    .gallery-title { margin-bottom: 4rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2.5rem; }
+
+    .card { background: #0a0f16; border-radius: 30px; overflow: hidden; border: 1px solid rgba(255,255,255,0.04); transition: 0.5s; cursor: pointer; }
+    .card:hover { border-color: var(--cyan); transform: translateY(-10px); }
+    .img-box { height: 350px; position: relative; overflow: hidden; }
+    .img-box img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: 0.8s; }
+    .card:hover img { opacity: 1; transform: scale(1.1); }
+
+    .soft-row { padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.5); }
+    .badge { font-weight: 900; font-size: 0.7rem; color: var(--cyan); border: 1px solid var(--cyan); padding: 4px 10px; border-radius: 6px; text-transform: uppercase; }
+
+    /* --- 3. FOOTER --- */
+    .footer { width: 100%; padding: 150px 0 80px; background: linear-gradient(to top, #001220, transparent); text-align: center; position: relative; }
+    .footer-name { font-size: clamp(3rem, 15vw, 11rem); font-weight: 900; color: #fff; position: relative; text-transform: uppercase; letter-spacing: -5px; }
+    .footer-name::after { content: attr(data-text); position: absolute; left: 0; top: 85%; width: 100%; transform: scaleY(-1); background: linear-gradient(to top, rgba(0,229,255,0.4), transparent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; opacity: 0.3; filter: blur(3px); }
+
+    @media (max-width: 950px) {
+      .hero-container { flex-direction: column; text-align: center; }
+      .bio-text { border-left: none; border-top: 3px solid var(--cyan); padding: 2rem 0 0 0; margin: 0 auto 3rem; }
+      .contact-bar { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero-container">
+    <div class="profile-wrap">
+      <div class="blob-bg"></div>
+      <!-- حط لينك صورتك الشخصية هنا -->
+      <img src="Screenshot 2026-03-18 115513.png" alt="Ahmed Magdy" class="profile-img">
+    </div>
+
+    <div class="hero-text">
+      <span class="eyebrow">Visual Alchemist</span>
+      <h1>AHMED<br>MAGDY</h1>
+      <p class="bio-text">
+        Expert in transforming complex concepts into stunning visual experiences. I blend art with technology to craft brand identities and digital solutions that leave a lasting impact.
+      </p>
+      <div class="contact-bar">
+        <a href="tel:01022809425" class="pill-link"><i class="fas fa-phone-alt"></i> 01022809425</a>
+        <a href="mailto:ahmed.magdy19.6.2005@gmail.com" class="pill-link"><i class="fas fa-envelope"></i> ahmed.magdy19.6.2005@gmail.com</a>
+      </div>
+      <a href="https://drive.google.com/drive/folders/1awPD7uTE0rLbrqoH680VmnZFOUAr0S1f" target="_blank" class="drive-link"><i class="fas fa-folder-open"></i>Projects</a>
+      <div class="client-strip">
+        <div>
+          <span class="eyebrow">Expert in crafting</span>
+          <p >أمتلك خبرة في تصميم بوستات السوشيال ميديا والهويات البصرية بشكل احترافي وإبداعي.</p>
+        </div>
+        <div class="client-metrics">
+          <span class="metric-pill"><i class="fas fa-rocket"></i> 10+ مشاريع نارية</span>
+          <span class="metric-pill"><i class="fas fa-star"></i> تقييم 5 نجوم</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="gallery-title">
+        <span style="color: var(--cyan); font-size: 0.8rem; letter-spacing: 5px; text-transform: uppercase;">Works Showcase</span>
+        <h2 style="font-size: 3rem; font-weight: 900; margin-top: 10px; text-transform: uppercase;">Masterpieces</h2>
+    </div>
+    
+    <div class="gallery-grid" id="project-grid">
+      <!-- الصور هتظهر هنا عن طريق الـ Script -->
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-name" data-text="AHMED MAGDY">AHMED MAGDY</div>
+    <p style="margin-top: 120px; color: #333; letter-spacing: 8px; font-size: 0.75rem; text-transform: uppercase;">
+      © 2026 Crafted with Precision by Magdy
+    </p>
+  </footer>
+
+  <script>
+    // --- حط لينكات الـ 12 صورة بتوعك هنا ---
+    const myImages = [
+      "3e10939df09828c072d419cc03ef3969.jpg.jpeg", "4a03f9e34d050c6c8ca69bb15bf8960b.jpg.jpeg", "00_upscayl_2x_upscayl-standard-4x.png", "5f0554be1cf53d5d63a28dd10530e5ab.jpg.jpeg",
+      "Untitled-8.jpg.jpeg","c6c00e29fe1da188aca880a81bf62380.jpg.jpeg", "Untitled-1_upscayl_2x_upscayl-standard-4x.png", "Untitled-2.jpg.png",
+      "Untitled-5.jpg.jpeg", "Untitled-7.jpg.jpeg", "Untitled-14.jpg.jpeg", "Untitled-19.jpg.jpeg"
+    ];
+
+    const grid = document.getElementById('project-grid');
+
+    myImages.forEach((url, i) => {
+      const card = `
+        <div class="card">
+          <div class="img-box">
+            <img src="${url}" alt="Project ${i+1}" onerror="this.src='https://via.placeholder.com{i+1}'">
+          </div>
+          <div class="soft-row">
+            <div style="display:flex; gap:10px;">
+              <span class="badge">Ps</span>
+              <span class="badge">Ai</span>
+            </div>
+            <div style="color: var(--cyan); font-size: 0.8rem; font-weight: bold;"><i class="fas fa-sparkles"></i> WORK</div>
+          </div>
+        </div>
+      `;
+      grid.innerHTML += card;
+    });
+  </script>
+</body>
+</html>
